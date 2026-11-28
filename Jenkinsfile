@@ -21,19 +21,22 @@ pipeline {
             }
         }
 
+    
         stage('Test') {
-            steps {
-                echo 'Running application tests'
+          steps {
+            echo 'Running application tests'
 
-                sh '''
-                    docker run --rm \
-                    -v "$WORKSPACE:/app" \
-                    -w /app \
-                    python:3.12-slim \
-                    sh -c "pip install --no-cache-dir -r requirements.txt pytest && pytest -q"
-                '''
-            }
-        }
+            sh '''
+             docker run --rm \
+             -v "$WORKSPACE:/app" \
+             -w /app \
+             -e PYTHONPATH=/app \
+             python:3.12-slim \
+             sh -c "pip install --no-cache-dir -r requirements.txt pytest && python -m pytest -q tests"
+            '''
+          }
+    }
+
 
         stage('Build Docker Image') {
             steps {
