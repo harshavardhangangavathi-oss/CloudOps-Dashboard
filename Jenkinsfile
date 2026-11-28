@@ -16,7 +16,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out the application source code'
+                echo 'Checking out the application source code!!!!'
                 checkout scm
             }
         }
