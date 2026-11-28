@@ -72,7 +72,7 @@ pipeline {
             steps {
                 withCredentials([
                     file(
-                        credentialsId: 'C:\Users\User\Downloads\cloudops-dashboard-key.pem',
+                        credentialsId: 'cloudops-dashboard-key.pem',
                         variable: 'SSH_KEY'
                     )
                 ]) {
