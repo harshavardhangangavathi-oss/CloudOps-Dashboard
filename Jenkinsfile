@@ -74,9 +74,10 @@ pipeline {
         stage('Deploy to Application EC2') {
             steps {
                 withCredentials([
-                    file(
-                        credentialsId: 'app-ec2-private-key',
-                        variable: 'SSH_KEY'
+                 sshUserPrivateKey(
+                  credentialsId: 'app-ec2-private-key',
+                  keyFileVariable: 'SSH_KEY',
+                  usernameVariable: 'SSH_USER'
                     )
                 ]) {
                     sh '''
@@ -85,12 +86,12 @@ pipeline {
                         aws ecr get-login-password --region $AWS_REGION \
                         | ssh -o StrictHostKeyChecking=no \
                             -i "$SSH_KEY" \
-                            ec2-user@$APP_EC2_HOST \
+                            $SSH_USER@$APP_EC2_HOST \
                             "sudo docker login --username AWS --password-stdin $ECR_REGISTRY"
 
                         ssh -o StrictHostKeyChecking=no \
                             -i "$SSH_KEY" \
-                            ec2-user@$APP_EC2_HOST \
+                            $SSH_USER@$APP_EC2_HOST \
                             "sudo docker pull $IMAGE_URI &&
                              (sudo docker rm -f cloudops-app || true) &&
                              sudo docker run -d \
