@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudOps Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="brand-icon">☁️</span>
+        CloudOps
+    </div>
+    <div class="nav-status">
+        <span class="pulse"></span> All Systems Operational
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">CLOUD OPERATIONS CENTER</p>
+            <h1>Welcome to CloudOps Dashboard</h1>
+            <p class="subtitle">
+                Your centralized view of application and infrastructure health.
+            </p>
+        </div>
+        <div class="hero-icon">☁️</div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <h2>Infrastructure Overview</h2>
+            <p>Live application information</p>
+        </div>
+        <span class="live-badge">● LIVE</span>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-top">
+                <span>Application Status</span>
+                <span class="card-icon green">✓</span>
+            </div>
+            <h2>Healthy</h2>
+            <p class="positive">Application is running</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span>Deployment Version</span>
+                <span class="card-icon blue">↗️</span>
+            </div>
+            <h2>{{ app_version }}</h2>
+            <p>Current application release</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span>Hosting Environment</span>
+                <span class="card-icon purple">▣</span>
+            </div>
+            <h2>Docker / AWS</h2>
+            <p>Containerized deployment</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span>Server Hostname</span>
+                <span class="card-icon orange">⌘</span>
+            </div>
+            <h2 class="hostname">{{ hostname }}</h2>
+            <p>Active application host</p>
+        </div>
+
+    </section>
+
+    <section class="deployment">
+        <div>
+            <p class="eyebrow">DEPLOYMENT INFORMATION</p>
+            <h2>Cloud deployment successfully initialized</h2>
+            <p>
+                This application is designed to demonstrate an automated
+                CI/CD workflow using Jenkins, Docker, Terraform and AWS.
+            </p>
+        </div>
+        <div class="deployment-details">
+            <div>
+                <span>Application</span>
+                <strong>CloudOps Dashboard</strong>
+            </div>
+            <div>
+                <span>Last page render</span>
+                <strong>{{ current_time }}</strong>
+            </div>
+            <div>
+                <span>Release</span>
+                <strong>{{ app_version }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        CloudOps Dashboard · Built with Python Flask · DevOps Mini Project
+    </footer>
+
+</main>
+
+</body>
+</html>
