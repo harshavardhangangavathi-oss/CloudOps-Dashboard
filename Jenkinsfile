@@ -75,7 +75,7 @@ pipeline {
             steps {
                 withCredentials([
                     file(
-                        credentialsId: 'cloudops-dashboard-key.pem',
+                        credentialsId: 'app-ec2-private-key',
                         variable: 'SSH_KEY'
                     )
                 ]) {
